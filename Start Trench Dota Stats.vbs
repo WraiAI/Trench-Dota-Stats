@@ -23,7 +23,7 @@ End Function
 
 If Not Up() Then
   sh.CurrentDirectory = dir
-  sh.Run "cmd /c title Trench Dota Stats server && node server.js", 7, False
+  sh.Run "cmd /c title Trench Dota Stats server && node server.js --no-open", 7, False
   For i = 1 To 60
     WScript.Sleep 500
     If Up() Then Exit For

@@ -1,9 +1,11 @@
 // Trench Dota Stats – zero-dependency local server.
-//   node server.js   ->  http://localhost:5177
+//   node server.js   ->  starts the server and opens http://localhost:5177 in your browser
+//   node server.js --no-open   (or OPEN_BROWSER=0 in .env) starts it without opening a browser
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
 import { fetchPlayer, getHeroes, getItemConstants, getPatches, getMatch, requestRefresh, requestParse, PARTS_PER_PLAYER } from './lib/opendota.js';
 import { slimMatch, analyzeMatch, matchBrief, MATCH_SCHEMA } from './lib/match.js';
 import { slimItemConstants, buildItemReport, frameList } from './lib/items.js';
@@ -412,10 +414,26 @@ const server = http.createServer(async (req, res) => {
   } catch (e) { send(res, 500, { error: e.message }); }
 });
 
+// Opens the page in the default browser. The only program this app ever starts; the address is always this PC.
+const URL_HERE = `http://localhost:${PORT}`;
+const OPEN = !process.argv.includes('--no-open') && process.env.OPEN_BROWSER !== '0';
+function openBrowser() {
+  if (!OPEN) return;
+  const [cmd, args] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', URL_HERE]]
+    : process.platform === 'darwin' ? ['open', [URL_HERE]] : ['xdg-open', [URL_HERE]];
+  try { spawn(cmd, args, { stdio: 'ignore', detached: true, windowsHide: true }).on('error', () => {}).unref(); } catch {}
+}
+
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') { console.log(`Already running at ${URL_HERE} (or another program is using port ${PORT}).`); openBrowser(); setTimeout(() => process.exit(0), 500); }
+  else { console.error(e.message); process.exit(1); }
+});
 await loadHeroes();
 await loadItemConstants();
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Trench Dota Stats running at http://localhost:${PORT}`);
+  console.log(`Trench Dota Stats running at ${URL_HERE}`);
+  console.log('Keep this window open while you use it. Close it (or press Ctrl+C) to stop.');
+  openBrowser();
   const stale = tracked.filter((p) => {
     const raw = readJson(cacheFile(p.id), null);
     return !raw || !('heroesRecent' in raw) || !('year' in raw) || Object.keys(raw.errors || {}).length || (AUTO_REFRESH_HOURS > 0 && Date.now() - raw.fetchedAt > AUTO_REFRESH_HOURS * 36e5);

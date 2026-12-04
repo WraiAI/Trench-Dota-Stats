@@ -6,18 +6,36 @@ A small local web app that tracks a group of Dota 2 players: power ratings, stre
 (Team Player / Solo Player / Griefer), best heroes, who plays well together, suggested line-ups, and a full report
 for any match ID with an MVP.
 
-It runs on your own PC. Data comes from the free [OpenDota](https://www.opendota.com) API. No account, no install
-step, no dependencies.
+It runs on your own PC. Data comes from the free [OpenDota](https://www.opendota.com) API. No account, no
+installer, no dependencies: one command starts it.
 
 ## Run it
 
-1. Install [Node.js](https://nodejs.org) 20 or newer.
-2. Download this repo (green **Code** button, then **Download ZIP**, and unzip) or `git clone` it.
-3. Start it:
-   - **Windows:** double-click `Start Trench Dota Stats.vbs`. It starts the server and opens the page.
-   - **Any OS:** run `npm start` in the folder, then open <http://localhost:5177>.
+1. Install [Node.js](https://nodejs.org) 20 or newer (the LTS download, default options).
+2. Download this repo and unzip it, or `git clone` it.
+3. Open the folder in File Explorer, click the address bar, type `cmd` and press Enter.
+4. In the window that opens, run:
 
-To stop it, close the minimised "Trench Dota Stats server" window, or press Ctrl+C in the terminal.
+   ```
+   node server.js
+   ```
+
+The page opens in your browser at <http://localhost:5177>. Keep the window open while you use it. To stop, close
+the window or press Ctrl+C. On macOS or Linux, run the same command in a terminal.
+
+**Windows shortcut.** `Start Trench Dota Stats.vbs` does the same with a double-click. Windows Smart App Control
+blocks script files that came from the internet, so if it refuses to run, use the command above instead. Do not
+switch Smart App Control off for this.
+
+## Is it safe?
+
+- It only listens on your own PC (`127.0.0.1`). Nothing else on your network or the internet can reach it.
+- It has no third-party packages, so there is nothing to `npm install` and nothing hidden to download.
+- The only program it starts is your browser, pointed at its own page.
+- It talks to OpenDota, and to STRATZ or Discord only if you add those keys yourself. Hero pictures load from
+  Valve's Steam servers.
+- It writes only inside its own `data/` folder.
+- Every file is plain text. Read it before you run it if you like.
 
 ## Add players
 
@@ -58,6 +76,7 @@ Copy `.env.example` to `.env` and fill in what you want. Everything is optional.
 | `DIGEST_AUTO`, `DIGEST_DAY`, `DIGEST_HOUR` | Post the digest automatically once a week |
 | `AUTO_REFRESH_HOURS` | Refresh players older than this on start-up (default 12) |
 | `PORT` | Port to serve on (default 5177) |
+| `OPEN_BROWSER` | Set to `0` to stop the browser opening on start |
 
 `.env` holds your own keys. It is ignored by git: never commit or share it.
 
