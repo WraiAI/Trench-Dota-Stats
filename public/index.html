@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trench Dota Stats</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◆</span> Trench Dota Stats</div>
+  <nav id="tabs">
+    <button data-view="roster" class="active">Roster</button>
+    <button data-view="compat">Compatibility</button>
+    <button data-view="compare">Compare</button>
+    <button data-view="heroes">Heroes</button>
+    <button data-view="draft">Draft</button>
+    <button data-view="items">Items</button>
+    <button data-view="match">Match</button>
+    <button data-view="party">Party log</button>
+    <button data-view="history">History</button>
+    <button data-view="digest">Digest</button>
+    <button data-view="method">How ratings work</button>
+  </nav>
+  <form id="addForm" class="add">
+    <input id="addInput" placeholder="Add player: Dotabuff link or account ID" autocomplete="off" aria-label="Dotabuff link or account ID">
+    <button type="submit">Add</button>
+  </form>
+  <select id="frameSel" aria-label="Time frame for ratings and hero stats" title="Time frame for ratings, hero stats, draft and party log"><option value="">Current form</option></select>
+  <button id="refreshAll" class="ghost" title="Ask OpenDota to re-pull every player and recalculate">↻ Refresh all</button>
+</header>
+<div id="statusBar" class="status" hidden></div>
+<main id="view"></main>
+<div id="tip" class="tip" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Secrets and local settings
+.env
+
+# Everything the app downloads or learns (players, matches, history)
+data/
+roster.json
+
+# Local tooling and notes
+.claude/
+NEXT_SESSION.md
+node_modules/
+*.tmp
+*.log

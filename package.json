@@ -1,0 +1,12 @@
+{
+  "name": "trench-dota-stats",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tool for tools. Dota 2 stats for a group of friends: power ratings, strengths and weaknesses, match reports, best line-ups.",
+  "scripts": {
+    "start": "node server.js",
+    "review": "node scripts/review.js"
+  },
+  "engines": { "node": ">=20" }
+}
